@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event ROI Predictor | Cadence Partners</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Cadence Partners</h1>
+        <h2>Event ROI Predictor</h2>
+    </header>
+
+    <div class="container">
+        <div id="input-section">
+            <p class="intro">Determine the strategic value and inherent risk of your next corporate event in less than 60 seconds.</p>
+            
+            <div class="form-group">
+                <label for="eventType">1. What is the primary purpose of this event?</label>
+                <select id="eventType" required>
+                    <option value="" disabled selected>Select an Event Type</option>
+                    <option value="SKO">Annual Sales Kickoff (SKO)</option>
+                    <option value="Executive">Executive Summit</option>
+                    <option value="Training">Internal Training</option>
+                    <option value="Product">Product Launch</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>2. What is the approximate budget scale?</label>
+                <div class="radio-group">
+                    <input type="radio" id="budgetLow" name="budget" value="Low" required>
+                    <label for="budgetLow">Under $50k (Low)</label>
+                    <input type="radio" id="budgetMedium" name="budget" value="Medium">
+                    <label for="budgetMedium">$50k–$200k (Medium)</label>
+                    <input type="radio" id="budgetHigh" name="budget" value="High">
+                    <label for="budgetHigh">Over $200k (High)</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="staffing">3. Who is primarily managing this event internally?</label>
+                <select id="staffing" required>
+                    <option value="" disabled selected>Select Staffing Profile</option>
+                    <option value="Dedicated">Dedicated Event Manager</option>
+                    <option value="HRMarketing">HR/Marketing handles it</option>
+                    <option value="NewStaff">New Staff Member</option>
+                </select>
+            </div>
+
+            <button id="calculate-btn" disabled>Calculate My Prediction</button>
+        </div>
+
+        <div id="results-section" style="display:none;">
+            </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

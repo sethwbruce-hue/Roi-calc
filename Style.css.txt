@@ -1,0 +1,252 @@
+/* --- Global & Typography Setup --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6; /* Light gray background */
+    color: #333;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    width: 100%;
+    text-align: center;
+    padding: 20px 0;
+    background-color: #ffffff;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+header h1 {
+    font-size: 1.2em;
+    color: #555;
+    margin: 0;
+}
+
+header h2 {
+    font-size: 1.8em;
+    color: #004080; /* Deep Sapphire Blue */
+    margin: 5px 0 0 0;
+    font-weight: 600;
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 600px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #666;
+    font-size: 1.1em;
+}
+
+/* --- Form Input Styling --- */
+.form-group {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed #eee;
+}
+
+.form-group:last-of-type {
+    border-bottom: none;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 1.05em;
+}
+
+/* Style for Dropdowns */
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1em;
+    background-color: #fff;
+    appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23004080%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-24.7%200L146.2%20185.6%2030.8%2069.4a17.6%2017.6%200%200%200-24.7%2024.9l130.8%20130.8c6.6%206.6%2017.2%206.6%2023.9%200l130.8-130.8c6.6-6.7%206.6-17.3-.1-24z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 15px top 50%;
+    background-size: 12px;
+    cursor: pointer;
+}
+
+/* Style for Radio Buttons */
+.radio-group {
+    display: flex;
+    justify-content: space-between;
+}
+
+.radio-group input[type="radio"] {
+    display: none;
+}
+
+.radio-group label {
+    display: block;
+    padding: 12px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    flex-grow: 1;
+    text-align: center;
+    margin-right: 10px;
+    cursor: pointer;
+    font-weight: normal;
+    transition: all 0.2s;
+}
+
+.radio-group label:last-child {
+    margin-right: 0;
+}
+
+/* Checked state for Radio Buttons */
+.radio-group input[type="radio"]:checked + label {
+    background-color: #004080; /* Accent color */
+    color: white;
+    border-color: #004080;
+    font-weight: 600;
+}
+
+/* --- Calculation Button --- */
+#calculate-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #008080; /* A contrasting teal/cyan for action */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 20px;
+}
+
+#calculate-btn:hover:not(:disabled) {
+    background-color: #006666;
+}
+
+#calculate-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* --- Results Section Styling --- */
+#results-section h3 {
+    text-align: center;
+    color: #004080;
+    margin-bottom: 30px;
+}
+
+.summary {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.result-box {
+    width: 48%;
+    padding: 20px 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.result-box h4 {
+    margin-top: 0;
+    color: #666;
+    font-weight: 400;
+    font-size: 1em;
+}
+
+.large-number {
+    font-size: 2.5em;
+    font-weight: 700;
+    margin: 5px 0 10px 0;
+}
+
+.accent {
+    color: #004080; /* Sapphire Blue for ROI */
+}
+
+.risk-color {
+    color: #cc0000; /* Red for high risk */
+}
+
+.small-text {
+    font-size: 0.9em;
+    color: #888;
+}
+
+/* --- Agency Value Hook Styling (The CTA area) --- */
+.agency-hook {
+    padding: 30px;
+    margin-top: 30px;
+    border: 2px solid #004080; /* Strong border in accent color */
+    border-radius: 10px;
+    background-color: #e6f0ff; /* Very light blue background */
+    text-align: center;
+}
+
+.agency-hook h4 {
+    color: #004080;
+    font-size: 1.4em;
+    margin-top: 0;
+}
+
+.agency-hook p {
+    font-size: 1.1em;
+    margin-bottom: 25px;
+}
+
+.cta-button {
+    padding: 15px 30px;
+    background-color: #004080; /* Deep Sapphire Blue CTA */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    text-decoration: none; /* In case you make this a link */
+    display: inline-block;
+}
+
+.cta-button:hover {
+    background-color: #002e60;
+}
+
+/* --- Responsive adjustments for smaller screens --- */
+@media (max-width: 500px) {
+    .container {
+        padding: 20px;
+    }
+    .summary {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .result-box {
+        width: 100%;
+    }
+    .radio-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .radio-group label {
+        margin-right: 0;
+    }
+}

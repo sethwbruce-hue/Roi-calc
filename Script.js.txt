@@ -1,0 +1,107 @@
+// --- 1. Define the 'Secret Formula' Weights ---
+const WEIGHTS = {
+    eventType: {
+        // ROI Multiplier (Base is 1.0) | Risk Score (Base is 0)
+        'SKO': { roi: 1.5, risk: 20 }, 
+        'Executive': { roi: 1.2, risk: 10 },
+        'Training': { roi: 0.8, risk: 10 },
+        'Product': { roi: 1.8, risk: 15 }
+    },
+    budget: {
+        'High': { roi: 2.0, risk: 15 },
+        'Medium': { roi: 1.0, risk: 10 },
+        'Low': { roi: 0.5, risk: 5 }
+    },
+    staffing: {
+        'Dedicated': { roi: 1.2, risk: 5 },
+        'HRMarketing': { roi: 0.9, risk: 15 },
+        'NewStaff': { roi: 0.5, risk: 30 }
+    }
+};
+
+// --- 2. Calculation Function ---
+function calculateROI() {
+    // Get all selected values
+    const eventType = document.getElementById('eventType').value;
+    // The '?' ensures the app doesn't crash if no radio button is checked
+    const budget = document.querySelector('input[name="budget"]:checked')?.value; 
+    const staffing = document.getElementById('staffing').value;
+
+    // Safety check (though the button should be disabled if fields are empty)
+    if (!eventType || !budget || !staffing) {
+        return; 
+    }
+
+    // Get the weights for the selected options
+    const eventW = WEIGHTS.eventType[eventType];
+    const budgetW = WEIGHTS.budget[budget];
+    const staffW = WEIGHTS.staffing[staffing];
+
+    // CALCULATIONS:
+    // ROI Factor: Multiplier of the multipliers
+    const predictedROI = (eventW.roi * budgetW.roi * staffW.roi).toFixed(2);
+    // Risk Score: Sum of the risk scores
+    const riskScore = eventW.risk + budgetW.risk + staffW.risk;
+
+    // Agency Value Proposition (Fixed values for the pitch)
+    const agencyRiskReduction = 0.40; // 40% reduction
+    const agencyROIUplift = 0.7; // 0.7 factor increase
+
+    const finalROI = (parseFloat(predictedROI) + agencyROIUplift).toFixed(2);
+    const finalRisk = Math.round(riskScore * (1 - agencyRiskReduction));
+
+    // --- 3. Display Results ---
+    const resultsSection = document.getElementById('results-section');
+    
+    // Create the dynamic HTML output
+    resultsSection.innerHTML = `
+        <h3>Your Strategic Event Assessment</h3>
+        
+        <div class="summary">
+            <div class="result-box">
+                <h4>Predicted ROI Factor</h4>
+                <p class="large-number accent">${predictedROI}x</p>
+                <p class="small-text">For every dollar spent, you can expect $${predictedROI} in value.</p>
+            </div>
+            
+            <div class="result-box">
+                <h4>Inherent Risk Score</h4>
+                <p class="large-number risk-color">${riskScore}/100</p>
+                <p class="small-text">Primarily due to **${staffing}** staffing, which often leads to critical missed steps.</p>
+            </div>
+        </div>
+
+        <div class="agency-hook">
+            <h4>Unlock Your Full Potential</h4>
+            <p>With the **Cadence Partners Framework**, we typically reduce a similar risk profile by 40% (to a score of **${finalRisk}/100**) and increase your ROI Factor to **${finalROI}x**. Don't let operational risk erode your strategic value.</p>
+            <a href="#" class="cta-button">Book Your 15-Minute Analysis</a>
+        </div>
+    `;
+
+    // Toggle views: hide input, show results
+    document.getElementById('input-section').style.display = 'none';
+    resultsSection.style.display = 'block';
+}
+
+// --- 4. Input Validation & Event Listeners ---
+const calculateBtn = document.getElementById('calculate-btn');
+
+// Checks if all required inputs are selected
+function checkInputs() {
+    const eventTypeSelected = document.getElementById('eventType').value !== '';
+    const staffingSelected = document.getElementById('staffing').value !== '';
+    const budgetSelected = document.querySelector('input[name="budget"]:checked');
+    
+    // Enable the button only if all three are selected/checked
+    calculateBtn.disabled = !(eventTypeSelected && staffingSelected && budgetSelected);
+}
+
+// Add listeners to all relevant form elements
+document.getElementById('eventType').addEventListener('change', checkInputs);
+document.getElementById('staffing').addEventListener('change', checkInputs);
+document.querySelectorAll('input[name="budget"]').forEach(input => {
+    input.addEventListener('change', checkInputs);
+});
+
+// Main button click listener
+calculateBtn.addEventListener('click', calculateROI);
